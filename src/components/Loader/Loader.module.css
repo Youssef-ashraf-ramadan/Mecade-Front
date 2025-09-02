@@ -1,0 +1,389 @@
+.loaderOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #20104f 0%, #1a0a3f 50%, #20104f 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.loaderContainer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* Game Controller Animation */
+.gameController {
+  position: relative;
+  width: 120px;
+  height: 80px;
+  margin-bottom: 40px;
+  animation: controllerFloat 2s ease-in-out infinite;
+}
+
+.controllerBody {
+  position: relative;
+  width: 100%;
+  height: 60px;
+  background: linear-gradient(145deg, #2a1a5f, #1e0d47);
+  border-radius: 30px;
+  border: 3px solid #ffcc00;
+  box-shadow: 
+    0 0 20px rgba(255, 204, 0, 0.3),
+    inset 0 2px 4px rgba(255, 255, 255, 0.1);
+}
+
+.controllerGrip {
+  position: absolute;
+  top: 20px;
+  width: 20px;
+  height: 40px;
+  background: linear-gradient(145deg, #2a1a5f, #1e0d47);
+  border: 2px solid #ffcc00;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(255, 204, 0, 0.2);
+}
+
+.controllerGrip:first-of-type {
+  left: -15px;
+}
+
+.controllerGrip:last-of-type {
+  right: -15px;
+}
+
+/* D-Pad */
+.dPad {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+}
+
+.dPadUp, .dPadDown, .dPadLeft, .dPadRight {
+  position: absolute;
+  background: #ffcc00;
+  border-radius: 2px;
+  animation: dPadPulse 1.5s ease-in-out infinite;
+}
+
+.dPadUp {
+  top: 0;
+  left: 6px;
+  width: 8px;
+  height: 6px;
+  animation-delay: 0s;
+}
+
+.dPadDown {
+  bottom: 0;
+  left: 6px;
+  width: 8px;
+  height: 6px;
+  animation-delay: 0.3s;
+}
+
+.dPadLeft {
+  left: 0;
+  top: 6px;
+  width: 6px;
+  height: 8px;
+  animation-delay: 0.1s;
+}
+
+.dPadRight {
+  right: 0;
+  top: 6px;
+  width: 6px;
+  height: 8px;
+  animation-delay: 0.2s;
+}
+
+/* Action Buttons */
+.buttons {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+}
+
+.buttonA, .buttonB, .buttonX, .buttonY {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #ffcc00;
+  border-radius: 50%;
+  animation: buttonPulse 1.5s ease-in-out infinite;
+}
+
+.buttonA {
+  bottom: 0;
+  right: 0;
+  animation-delay: 0s;
+}
+
+.buttonB {
+  top: 0;
+  right: 0;
+  animation-delay: 0.1s;
+}
+
+.buttonX {
+  top: 0;
+  left: 0;
+  animation-delay: 0.2s;
+}
+
+.buttonY {
+  bottom: 0;
+  left: 0;
+  animation-delay: 0.3s;
+}
+
+/* Floating Game Icons */
+.floatingElements {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.floatingIcon {
+  position: absolute;
+  font-size: 24px;
+  animation: floatAround 4s ease-in-out infinite;
+  opacity: 0.7;
+}
+
+.floatingIcon:nth-child(1) {
+  top: 20%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.floatingIcon:nth-child(2) {
+  top: 30%;
+  right: 15%;
+  animation-delay: 0.8s;
+}
+
+.floatingIcon:nth-child(3) {
+  bottom: 30%;
+  left: 20%;
+  animation-delay: 1.6s;
+}
+
+.floatingIcon:nth-child(4) {
+  bottom: 20%;
+  right: 10%;
+  animation-delay: 2.4s;
+}
+
+.floatingIcon:nth-child(5) {
+  top: 50%;
+  left: 5%;
+  animation-delay: 3.2s;
+}
+
+/* Loading Text */
+.loadingText {
+  text-align: center;
+  color: #ffffff;
+  z-index: 10;
+}
+
+.title {
+  font-size: 48px;
+  font-weight: 800;
+  margin: 0 0 16px 0;
+  background: linear-gradient(45deg, #ffcc00, #ffb300, #ffcc00);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: titleShine 2s ease-in-out infinite;
+}
+
+.subtitle {
+  font-size: 18px;
+  margin: 0 0 24px 0;
+  color: #c9c4d6;
+  font-weight: 500;
+}
+
+/* Progress Bar */
+.progressBar {
+  width: 200px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #ffcc00, #ffb300, #ffcc00);
+  background-size: 200% 100%;
+  border-radius: 2px;
+  animation: progressFill 3s ease-in-out;
+}
+
+/* Background Particles */
+.particles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #ffcc00;
+  border-radius: 50%;
+  animation: particleFloat 6s linear infinite;
+  opacity: 0.6;
+}
+
+.particle:nth-child(odd) {
+  animation-duration: 8s;
+}
+
+.particle:nth-child(even) {
+  animation-duration: 10s;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes controllerFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+@keyframes dPadPulse {
+  0%, 100% { 
+    opacity: 0.6; 
+    transform: scale(1); 
+  }
+  50% { 
+    opacity: 1; 
+    transform: scale(1.2); 
+  }
+}
+
+@keyframes buttonPulse {
+  0%, 100% { 
+    opacity: 0.6; 
+    transform: scale(1); 
+  }
+  50% { 
+    opacity: 1; 
+    transform: scale(1.3); 
+  }
+}
+
+@keyframes floatAround {
+  0%, 100% { 
+    transform: translateY(0px) rotate(0deg); 
+    opacity: 0.7; 
+  }
+  25% { 
+    transform: translateY(-20px) rotate(90deg); 
+    opacity: 1; 
+  }
+  50% { 
+    transform: translateY(-10px) rotate(180deg); 
+    opacity: 0.8; 
+  }
+  75% { 
+    transform: translateY(-30px) rotate(270deg); 
+    opacity: 0.9; 
+  }
+}
+
+@keyframes titleShine {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes progressFill {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+@keyframes particleFloat {
+  0% {
+    transform: translateY(100vh) translateX(0px) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-100px) translateX(100px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .title {
+    font-size: 36px;
+  }
+  
+  .subtitle {
+    font-size: 16px;
+  }
+  
+  .gameController {
+    width: 100px;
+    height: 70px;
+  }
+  
+  .progressBar {
+    width: 150px;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 28px;
+  }
+  
+  .subtitle {
+    font-size: 14px;
+  }
+  
+  .gameController {
+    width: 80px;
+    height: 60px;
+  }
+  
+  .progressBar {
+    width: 120px;
+  }
+}

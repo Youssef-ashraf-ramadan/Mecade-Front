@@ -1,0 +1,198 @@
+/* خلفية حسب طلبك */
+.footer {
+    background-color: #20104f;
+    padding: 40px 20px;
+    color: #fff;
+    margin-top: 0;
+  }
+  
+  
+.social a {
+    color: #ffffff; /* أبيض افتراضي */
+    transition: color 0.2s ease;
+  }
+  
+  .social a:hover {
+    color: #ffcc00; /* لون أصفر عند الهوفر */
+  }
+  /* البانِل الداخلية (تشبه الصورة) */
+  .inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    padding: 32px 24px;
+    backdrop-filter: blur(15px);
+  }
+  
+  /* الصف العلوي: 3 أعمدة */
+  .topRow {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr; /* توزيع أفضل */
+    gap: 30px;
+    align-items: center;
+  }
+  
+  /* يسار: براند */
+  .brandCol {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .logo {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+  }
+  
+  .brandName {
+    font-weight: 800;
+    font-size: 18px;
+    margin-top: 2px;
+    color: #ffcc00;
+  }
+  
+  .desc {
+    margin: 0;
+    color: #d5d0e0;
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 300px;
+    text-align: center;
+  }
+  
+  /* وسط: روابط */
+  .navCol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 20px;
+    justify-items: center;
+  }
+  
+  .navCol a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    opacity: 0.9;
+    transition: all 0.3s ease;
+    padding: 8px 12px;
+    border-radius: 8px;
+  }
+  
+  .navCol a:hover {
+    color: #ffcc00;
+    opacity: 1;
+    background: rgba(255, 204, 0, 0.1);
+    transform: translateY(-2px);
+  }
+  
+  /* يمين: المتاجر رأسية */
+  .storeCol {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+  
+  .storeBadge img {
+    width: 140px; /* قريب جدًا من الصورة */
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,.3));
+    transition: transform 0.3s ease;
+  }
+  
+  .storeBadge:hover img {
+    transform: scale(1.05);
+  }
+  
+  /* خط فاصل */
+  .hr {
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    margin: 24px 0 16px;
+  }
+  
+  /* الصف السفلي: حقوق النشر في المنتصف */
+  .bottomRow {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .copy {
+    text-align: center;
+    font-size: 13px;
+    color: #cfcadf;
+    margin: 0;
+  }
+  
+  /* السوشيال في البراند */
+  .brandCol .social {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+  }
+  
+  .social a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    transition: all 0.3s ease;
+  }
+  
+  .social a img {
+    width: 20px;
+    height: 20px;
+    opacity: 0.9;
+    transition: all 0.3s ease;
+  }
+  
+  .social a:hover {
+    background: rgba(255, 204, 0, 0.2);
+    transform: translateY(-2px);
+  }
+  
+  .social a:hover img {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  
+  /* Responsive */
+  @media (max-width: 980px) {
+    .topRow {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      text-align: center;
+    }
+    .brandCol {
+      gap: 20px;
+      align-items: center;
+    }
+    .navCol {
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+    .storeCol {
+      align-items: center;
+    }
+  }
+  
+  @media (max-width: 520px) {
+    .storeBadge img {
+      width: 122px;
+    }
+    .navCol {
+      gap: 14px;
+    }
+  }
+  

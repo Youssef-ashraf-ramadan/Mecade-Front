@@ -1,0 +1,135 @@
+* {
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0%;
+  text-align: left;
+  vertical-align: middle;
+}
+
+/* أنيميشن الألعاب في الخلفية */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, #20104f, #2a1a5f, #20104f, #1a0a3f);
+  background-size: 400% 400%;
+  z-index: -1;
+  opacity: 0.4;
+  animation: gameGradientAnimation 10s ease infinite;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 20% 80%, rgba(32, 16, 79, 0.3) 0%, transparent 50%),
+              radial-gradient(circle at 80% 20%, rgba(32, 16, 79, 0.2) 0%, transparent 50%),
+              radial-gradient(circle at 40% 40%, rgba(32, 16, 79, 0.1) 0%, transparent 50%);
+  z-index: -1;
+  animation: gamePulseAnimation 8s ease-in-out infinite;
+}
+
+@keyframes gameGradientAnimation {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes gamePulseAnimation {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(1.05);
+  }
+}
+
+/* أنيميشن للعناصر التفاعلية */
+button, .btn, [role="button"] {
+  position: relative;
+  overflow: hidden;
+}
+
+button::before, .btn::before, [role="button"]::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(32, 16, 79, 0.4), transparent);
+  transition: left 0.5s;
+}
+
+button:hover::before, .btn:hover::before, [role="button"]:hover::before {
+  left: 100%;
+}
+
+/* أنيميشن للكاردات */
+.card, .game-card, [class*="card"] {
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.card:hover, .game-card:hover, [class*="card"]:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 15px 35px rgba(32, 16, 79, 0.3);
+}
+
+/* أنيميشن للروابط */
+a {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #20104f;
+  transition: width 0.3s ease;
+}
+
+a:hover::after {
+  width: 100%;
+}
+
+body {
+  margin: 0;
+  padding-top: 80px; /* تعويض للـ fixed navbar */
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0%;
+  text-align: left;
+  vertical-align: middle;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f8f9fa;
+  color: #333;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
